@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom font for game UI */
+@layer base {
+    :root {
+        --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        /* --font-game is injected by next/font (Cinzel) via layout.tsx */
+    }
+
+    * {
+        @apply border-game-border;
+    }
+
+    body {
+        @apply bg-game-bg text-white antialiased;
+    }
+}
+
+/* Custom scrollbar */
+@layer utilities {
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        @apply bg-game-bg;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-game-border rounded-full;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-game-accent;
+    }
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Star twinkle animations */
+@keyframes twinkle-a {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 0.85; }
+}
+
+@keyframes twinkle-b {
+    0%, 100% { opacity: 0.5; }
+    33% { opacity: 0.08; }
+    66% { opacity: 1; }
+}
+
+@keyframes twinkle-c {
+    0%, 100% { opacity: 0.6; }
+    40% { opacity: 0.15; }
+    80% { opacity: 0.9; }
+}
+
+@keyframes nebula-drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(8px, -6px) scale(1.02); }
+    66% { transform: translate(-5px, 8px) scale(0.98); }
+}
+
+.stars-layer-a {
+    animation: twinkle-a 4s ease-in-out infinite;
+}
+
+.stars-layer-b {
+    animation: twinkle-b 6s ease-in-out infinite;
+}
+
+.stars-layer-c {
+    animation: twinkle-c 9s ease-in-out infinite;
+}
+
+.nebula-drift {
+    animation: nebula-drift 20s ease-in-out infinite;
+}
+
+/* Glassmorphism effect for cards */
+.glass {
+    background: rgba(22, 12, 40, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Game UI glow effect */
+.glow {
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
+}
+
+/* Pulsing dot for connection status */
+@keyframes pulse-dot {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.pulse-dot {
+    animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
